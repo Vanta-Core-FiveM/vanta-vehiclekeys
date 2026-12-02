@@ -1,0 +1,37 @@
+/* vanta-vehiclekeys: key fob and lockpicking skill check. Components and colours come from vanta.css. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; font-family: var(--v-font); color: var(--v-text); }
+.is-hidden { display: none !important; }
+button { font-family: inherit; }
+svg { width: 20px; height: 20px; }
+
+/* key fob */
+.fob { position: fixed; right: 4vw; bottom: 12vh; }
+.fob__body { width: 230px; padding: 14px; background: rgba(10, 11, 15, 0.94); animation: pop 0.2s var(--v-ease) both; }
+.fob__head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.fob__head > span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: #fff; background: var(--v-accent); }
+.fob__head > span svg { width: 17px; height: 17px; }
+.fob__head strong { flex: 1; font-size: 14px; }
+.fob__x { width: 26px; height: 26px; border: 0; border-radius: 7px; cursor: pointer; color: var(--v-text-2); background: rgba(255, 255, 255, 0.06); font-size: 16px; line-height: 1; }
+.fob__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fob__grid button {
+    display: grid; justify-items: center; gap: 6px; padding: 14px 6px; border: 0; border-radius: 12px; cursor: pointer;
+    color: var(--v-text); background: var(--v-surface); box-shadow: inset 0 0 0 1px var(--v-border); font-size: 12.5px; font-weight: 650;
+}
+.fob__grid button:hover { background: var(--v-accent-soft); box-shadow: inset 0 0 0 1px var(--v-accent-line); }
+.fob__grid button svg { color: var(--v-accent-hi); }
+
+/* skill check */
+.skill { position: fixed; left: 50%; bottom: 16vh; transform: translateX(-50%); }
+.skill__body { width: 420px; padding: 16px 18px; background: rgba(10, 11, 15, 0.94); animation: pop 0.2s var(--v-ease) both; }
+.skill__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.skill__head strong { font-size: 15px; }
+.skill__head small { color: var(--v-text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.skill__track { position: relative; height: 14px; border-radius: 7px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.skill__zone { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--v-accent); box-shadow: 0 0 14px var(--v-accent-glow); }
+.skill__needle { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.8); }
+.skill.is-hit .skill__zone { background: var(--v-success); }
+.skill.is-miss .skill__zone { background: var(--v-danger); }
+.skill__hint { margin: 10px 0 0; color: var(--v-text-3); font-size: 12px; text-align: center; }
+kbd { padding: 1px 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); color: var(--v-text); font: 600 11px var(--v-font); }
+
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }

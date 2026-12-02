@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>vanta-vehiclekeys</title>
+<link rel="stylesheet" href="vanta.css">
+<link rel="stylesheet" href="keys.css">
+</head>
+<body class="v-root">
+    <!-- Key fob (Config.UseKeyfob) -->
+    <div class="fob is-hidden" id="fob">
+        <div class="v-panel fob__body">
+            <div class="fob__head"><span id="fobIcon"></span><strong>Key fob</strong><button type="button" class="fob__x" data-fob="close" title="Close">×</button></div>
+            <div class="fob__grid">
+                <button type="button" data-fob="lock"><span data-icon="lock"></span>Lock</button>
+                <button type="button" data-fob="unlock"><span data-icon="unlock"></span>Unlock</button>
+                <button type="button" data-fob="trunk"><span data-icon="trunk"></span>Trunk</button>
+                <button type="button" data-fob="engine"><span data-icon="engine"></span>Engine</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skill check (lockpicking) -->
+    <div class="skill is-hidden" id="skill">
+        <div class="v-panel skill__body">
+            <div class="skill__head"><strong>Lockpicking</strong><small id="skillCount"></small></div>
+            <div class="skill__track"><i class="skill__zone" id="skillZone"></i><i class="skill__needle" id="skillNeedle"></i></div>
+            <p class="skill__hint">Press <kbd>E</kbd> or <kbd>Space</kbd> when the line is in the zone · <kbd>Esc</kbd> to stop</p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

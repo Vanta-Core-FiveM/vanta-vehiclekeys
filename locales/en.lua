@@ -11,17 +11,21 @@ local Translations = {
         fpid = 'Fill out the player ID and Plate arguments',
         cjackfail = 'Carjacking failed!',
         vehclose = 'There\'s no close vehicle!',
+        pick_broke = 'Your lockpick broke.',
     },
     progress = {
         takekeys = 'Taking keys from body...',
         hskeys = 'Searching for the car keys...',
         acjack = 'Attempting Carjacking...',
+        cancel_hint = '[X] Cancel',
     },
     info = {
-        skeys = '~g~[H]~w~ - Search for Keys',
+        skeys = '[H] Search for keys',
         tlock = 'Toggle Vehicle Locks',
-        palert = 'Vehicle theft in progress. Type: ',
+        palert = 'Reported: ',
         engine = 'Toggle Engine',
+        steal = 'Vehicle theft',
+        carjack = 'Carjacking',
     },
     addcom = {
         givekeys = 'Hand over the keys to someone. If no ID, gives to closest person or everyone in the vehicle.',

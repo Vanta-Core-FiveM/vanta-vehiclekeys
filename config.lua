@@ -1,9 +1,11 @@
 Config = {}
 
--- Key System Settings
-Config.PersistentKeys = true -- Whether keys received should be saved after server restart, or not
+-- ── Keys ───────────────────────────────────────────────────────────────────
+Config.PersistentKeys = true           -- keys are kept on the character (metadata) across restarts
+Config.GiveKeysDistance = 3.0          -- how close someone must be to be handed keys
 
--- Vehicle lock settings
+-- ── Locking ────────────────────────────────────────────────────────────────
+Config.LockToggleDist = 8.0            -- how far away you can lock / unlock with the fob (L)
 Config.LockToggleAnimation = {
     AnimDict = 'anim@mp_player_intmenu@key_fob@',
     Anim = 'fob_click',
@@ -11,99 +13,68 @@ Config.LockToggleAnimation = {
     PropBone = 57005,
     WaitTime = 500,
 }
-Config.LockAnimSound = 'keys'
-Config.LockToggleSound = 'lock'
-Config.LockToggleDist = 8.0
+Config.UseKeyfob = false               -- true: L on foot opens a key fob (lock, unlock, trunk, engine) instead
 
--- NPC Vehicle Lock States
-Config.LockNPCDrivingCars = true       -- Lock state for NPC cars being driven by NPCs [true = locked, false = unlocked]
-Config.LockNPCParkedCars = true        -- Lock state for NPC parked cars [true = locked, false = unlocked]
-Config.UseKeyfob = false               -- you can set this true if you dont need ui
--- Lockpick Settings
-Config.RemoveLockpickNormal = 0.5      -- Chance to remove lockpick on fail
-Config.RemoveLockpickAdvanced = 0.2    -- Chance to remove advanced lockpick on fail
--- Carjack Settings
-Config.CarJackEnable = true            -- True allows for the ability to car jack peds.
-Config.CarjackingTime = 7500           -- How long it takes to carjack
-Config.DelayBetweenCarjackings = 10000 -- Time before you can carjack again
-Config.CarjackChance = {
-    ['2685387236'] = 0.0,              -- melee
-    ['416676503'] = 0.5,               -- handguns
-    ['-957766203'] = 0.75,             -- SMG
-    ['860033945'] = 0.90,              -- shotgun
-    ['970310034'] = 0.90,              -- assault
-    ['1159398588'] = 0.99,             -- LMG
-    ['3082541095'] = 0.99,             -- sniper
-    ['2725924767'] = 0.99,             -- heavy
-    ['1548507267'] = 0.0,              -- throwable
-    ['4257178988'] = 0.0,              -- misc
+-- NPC cars (the server sets these when a player tries to get in)
+Config.LockNPCDrivingCars = true       -- cars driven by NPCs are locked (false: you can pull the driver out and take it)
+Config.LockNPCParkedCars = true        -- parked NPC cars are locked
+
+-- ── Lockpicking (lockpick / advancedlockpick items) ────────────────────────
+Config.Lockpick = {
+    Distance = 2.5,
+    Cooldown = 3,                      -- seconds between attempts
+    BreakChance = { lockpick = 0.5, advancedlockpick = 0.2 }, -- chance the pick breaks on each attempt
+    Difficulty = { lockpick = 'medium', advancedlockpick = 'easy' },
 }
 
--- Hotwire Settings
-Config.HotwireChance = 0.5        -- Chance for successful hotwire or not
-Config.TimeBetweenHotwires = 5000 -- Time in ms between hotwire attempts
-Config.minHotwireTime = 20000     -- Minimum hotwire time in ms
-Config.maxHotwireTime = 40000     --  Maximum hotwire time in ms
+-- ── Hotwiring (H in the driver's seat of a car you have no keys for) ───────
+Config.HotwireChance = 0.5
+Config.TimeBetweenHotwires = 5000      -- ms
+Config.minHotwireTime = 20000          -- ms
+Config.maxHotwireTime = 40000          -- ms
 
--- Police Alert Settings
-Config.AlertCooldown = 10000         -- 10 seconds
-Config.PoliceAlertChance = 0.75      -- Chance of alerting police during the day
-Config.PoliceNightAlertChance = 0.50 -- Chance of alerting police at night (times:01-06)
+-- ── Carjacking (aim a gun at an NPC driver) ────────────────────────────────
+Config.CarJackEnable = true
+Config.CarjackingTime = 7500           -- ms
+Config.DelayBetweenCarjackings = 10000 -- ms
+Config.CarjackChance = {               -- by weapon type (vanta-core's shared weapons list)
+    ['Pistol'] = 0.5,
+    ['Submachine Gun'] = 0.75,
+    ['Shotgun'] = 0.9,
+    ['Assault Rifle'] = 0.9,
+    ['Light Machine Gun'] = 0.99,
+    ['Sniper Rifle'] = 0.99,
+    ['Heavy Weapons'] = 0.99,
+}
+Config.TakeKeysFromBodyTime = 2500     -- ms to take keys from a dead NPC driver
 
--- Job Settings
-Config.SharedKeys = { -- Share keys amongst employees. Employees can lock/unlock any job-listed vehicle
-    ['police'] = {    -- Job name
-        requireOnduty = false,
-        vehicles = {
-            'police', -- Vehicle model
-            'police2', -- Vehicle model
-        }
-    },
+-- ── Police alerts ──────────────────────────────────────────────────────────
+Config.AlertCooldown = 10000           -- ms
+Config.PoliceAlertChance = 0.75        -- during the day
+Config.PoliceNightAlertChance = 0.50   -- 01:00-06:00
+-- Sent on the server as TriggerEvent(Config.PoliceAlertEvent, source, message, coords) so a police
+-- resource can show it (vanta-policejob listens for this one).
+Config.PoliceAlertEvent = 'vanta-policejob:server:Alert'
 
-    ['mechanic'] = {
-        requireOnduty = false,
-        vehicles = {
-            'towtruck',
-        }
-    }
+-- ── Job vehicles ───────────────────────────────────────────────────────────
+-- Employees can lock, unlock and start any of their job's listed vehicles without keys.
+Config.SharedKeys = {
+    ['police'] = { requireOnduty = false, vehicles = { 'police', 'police2', 'police3', 'police4', 'policeb', 'policet', 'polmav' } },
+    ['ambulance'] = { requireOnduty = false, vehicles = { 'ambulance', 'polmav' } },
+    ['mechanic'] = { requireOnduty = false, vehicles = { 'towtruck', 'flatbed' } },
 }
 
--- These vehicles cannot be jacked
-Config.ImmuneVehicles = {
-    'stockade'
-}
+-- These can't be carjacked
+Config.ImmuneVehicles = { 'stockade' }
 
--- These vehicles will never lock
+-- These never lock
 Config.NoLockVehicles = {}
 
--- These weapons cannot be used for carjacking
+-- These weapons can't be used to carjack
 Config.NoCarjackWeapons = {
-    'WEAPON_UNARMED',
-    'WEAPON_Knife',
-    'WEAPON_Nightstick',
-    'WEAPON_HAMMER',
-    'WEAPON_Bat',
-    'WEAPON_Crowbar',
-    'WEAPON_Golfclub',
-    'WEAPON_Bottle',
-    'WEAPON_Dagger',
-    'WEAPON_Hatchet',
-    'WEAPON_KnuckleDuster',
-    'WEAPON_Machete',
-    'WEAPON_Flashlight',
-    'WEAPON_SwitchBlade',
-    'WEAPON_Poolcue',
-    'WEAPON_Wrench',
-    'WEAPON_Battleaxe',
-    'WEAPON_Grenade',
-    'WEAPON_StickyBomb',
-    'WEAPON_ProximityMine',
-    'WEAPON_BZGas',
-    'WEAPON_Molotov',
-    'WEAPON_FireExtinguisher',
-    'WEAPON_PetrolCan',
-    'WEAPON_Flare',
-    'WEAPON_Ball',
-    'WEAPON_Snowball',
-    'WEAPON_SmokeGrenade',
+    'WEAPON_UNARMED', 'WEAPON_KNIFE', 'WEAPON_NIGHTSTICK', 'WEAPON_HAMMER', 'WEAPON_BAT', 'WEAPON_CROWBAR',
+    'WEAPON_GOLFCLUB', 'WEAPON_BOTTLE', 'WEAPON_DAGGER', 'WEAPON_HATCHET', 'WEAPON_KNUCKLE', 'WEAPON_MACHETE',
+    'WEAPON_FLASHLIGHT', 'WEAPON_SWITCHBLADE', 'WEAPON_POOLCUE', 'WEAPON_WRENCH', 'WEAPON_BATTLEAXE',
+    'WEAPON_GRENADE', 'WEAPON_STICKYBOMB', 'WEAPON_PROXMINE', 'WEAPON_BZGAS', 'WEAPON_MOLOTOV',
+    'WEAPON_FIREEXTINGUISHER', 'WEAPON_PETROLCAN', 'WEAPON_FLARE', 'WEAPON_BALL', 'WEAPON_SNOWBALL', 'WEAPON_SMOKEGRENADE',
 }
