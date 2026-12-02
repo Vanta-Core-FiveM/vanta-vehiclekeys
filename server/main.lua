@@ -124,7 +124,9 @@ function VK.PlayerVehicle(plate)
     if Keys[plate] and next(Keys[plate]) then return true end
     local cached = Owned[plate]
     if cached and now() - cached.at < 60000 then return cached.owned end
-    local owned = MySQL.scalar.await('SELECT 1 FROM player_vehicles WHERE plate = ? LIMIT 1', { plate }) ~= nil
+    -- pcall: player_vehicles is created by a garage / vehicle shop resource, which may not be installed yet
+    local ok, found = pcall(MySQL.scalar.await, 'SELECT 1 FROM player_vehicles WHERE plate = ? LIMIT 1', { plate })
+    local owned = ok and found ~= nil
     Owned[plate] = { owned = owned, at = now() }
     return owned
 end
